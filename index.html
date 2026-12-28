@@ -12,7 +12,7 @@
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0d1d22;--ink:#e6f1ef;--card:#152d35;--field:#1f3d46;--tray:#05141a}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif}
-main{max-width:800px;margin:auto;padding:16px 6px;display:grid;gap:14px}
+main{margin:auto;max-width:800px;padding:16px 6px;display:grid;gap:14px}
 main>*{width:100%;max-width:460px;justify-self:center}main>#play{max-width:800px}#play section{padding:8px}.wrap{margin:auto}
 header{text-align:center}
 h1,h2{font-family:Lalezar,Tahoma,sans-serif;font-weight:400;margin:0}
@@ -48,6 +48,10 @@ li.me{outline:2px solid var(--accent)}li small{display:block;opacity:.7}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.big div{background:var(--field);border-radius:8px;padding:10px}.big b{display:block;font-size:1.7rem}
 .stars{text-align:center;font-size:2rem;color:var(--accent);margin:0 0 8px}
 .acts{display:grid;gap:8px;margin-top:10px}
+.area{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.area figure{margin:0;text-align:center}.area .wrap{width:100%}
+#prev{display:block;margin:auto;max-width:100%;max-height:22vh;width:auto;border-radius:8px}
+@media(min-width:800px){main>#play{max-width:1100px}main{max-width:1112px}.area{grid-template-columns:minmax(0,1fr) 300px}.area figure{order:2}#prev{width:100%;max-height:60vh;object-fit:contain}}
 </style>
 </head>
 <body>
@@ -66,7 +70,7 @@ li.me{outline:2px solid var(--accent)}li small{display:block;opacity:.7}
 <div id="play" hidden>
 <section>
 <p id="stats"><span>الحركات: <b id="moves">0</b></span><span>الوقت: <b id="time">0</b> ثانية</span></p>
-<div class="wrap"><div id="board"></div><button id="go">ابدأ التحدي</button></div>
+<div class="area"><figure><img id="prev" alt="الصورة الأصلية"><figcaption>الصورة الأصلية</figcaption></figure><div class="wrap"><div id="board"></div><button id="go">ابدأ التحدي</button></div></div>
 <div class="acts"><button id="again">خلط من جديد</button><button data-go="levels">رجوع للمراحل</button></div>
 </section>
 </div>
@@ -112,7 +116,7 @@ function begin(i){
   lv=i;n=LV[i][0];sel=null;done=false;moves=0;view('play');
   const rnd=seeded(key());order=[...Array(n*n).keys()];
   do{for(let a=order.length-1;a;a--){const j=rnd()*(a+1)|0;[order[a],order[j]]=[order[j],order[a]]}}while(order.every((v,x)=>v===x));
-  board.style.aspectRatio=pic.r;wrap.style.maxWidth=`max(300px,calc(80vh * ${pic.r}))`;$('moves').textContent=$('time').textContent=0;
+  board.style.aspectRatio=pic.r;wrap.style.maxWidth=`max(300px,calc((100vh - 230px) * ${pic.r}))`;$('prev').src=pic.src;$('moves').textContent=$('time').textContent=0;
   wrap.classList.add('wait');draw();
 }
 function draw(){
